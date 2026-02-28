@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Mövzu Generatoru</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            max-width: 80%;
+        }
+        h1 { font-size: 1.5rem; margin-bottom: 20px; }
+        #topic-display {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 30px 0;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            background-color: #ff4757;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #ff6b81;
+            transform: scale(1.05);
+        }
+        button:active { transform: scale(0.95); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Bügün nə haqqında düşünək?</h1>
+        <div id="topic-display">Düyməyə bas və taleyinə razı ol!</div>
+        <button onclick="generateTopic()">Yeni Mövzu Tap</button>
+    </div>
+
+    <script>
+        const movzular = [
+            "Qarışqaların demokratik quruluşu 🐜",
+            "Marsda ilk qəhvəxana hansı rəngdə olmalıdır? ☕",
+            "Niyə yuxuda yıxıldığımızı hiss edirik? 💤",
+            "Dünyanın ən bahalı pendiri və onun hekayəsi 🧀",
+            "Əgər rənglər səs çıxarsaydı, qırmızı necə eşidilərdi? 🔴",
+            "İnternet bir gün tamamilə sönsə nə olar? 🌐",
+            "Bitkilər bir-biri ilə necə 'qeybət' edir? 🌱",
+            "Kainatda bizdən başqa kimsə varsa, niyə hələ zəng etməyiblər? 👽",
+            "Orta əsrlərdə insanlar dişlərini necə təmizləyirdi? 🪥",
+            "Solaxay insanların gizli üstünlükləri ✍️",
+            "Zaman səyahəti mümkün olsa, hara gedərdin? ⏳",
+            "Pişiklərin dünyanı idarə etdiyi paralel kainat 🐱"
+        ];
+
+        function generateTopic() {
+            const display = document.getElementById('topic-display');
+            const randomIndex = Math.floor(Math.random() * movzular.length);
+            
+            // Sadə bir keçid effekti
+            display.style.opacity = 0;
+            setTimeout(() => {
+                display.innerText = movzular[randomIndex];
+                display.style.opacity = 1;
+            }, 200);
+        }
+    </script>
+</body>
+</html>
+
